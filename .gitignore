@@ -1,0 +1,20 @@
+# Entornos de Python (los crea instalar.sh)
+.venv-datos/
+.venv-ciclo/
+**/.venv
+# Estado local de MLflow, Airflow y JupyterHub
+**/entorno/estado/
+**/entorno/node_modules/
+**/entorno/package-lock.json
+# Archivos que se generan al trabajar
+__pycache__/
+.ipynb_checkpoints/
+.pytest_cache/
+# La parte 1 versiona sus datos con DVC: el archivo no va a Git, solo su puntero
+parte1_datos/lab1_versionado/datos/clientes.csv
+parte1_datos/lab2_feature_store/datos/registry.db
+parte1_datos/lab2_feature_store/datos/online_store.db
+parte1_datos/lab2_feature_store/resultado_historico.csv
+# Nunca se suben claves
+.env
+*.pem

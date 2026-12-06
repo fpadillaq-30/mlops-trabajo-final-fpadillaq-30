@@ -1,0 +1,39 @@
+# Reglas de alerta del servicio de fuga. Los umbrales son del curso: cada empresa los fija con el negocio.
+groups:
+  - name: servicio_fuga
+    rules:
+      - alert: ApiCaida
+        expr: up{job="api_fuga"} == 0
+        for: 30s
+        labels: {severidad: critica}
+        annotations:
+          resumen: "La API de fuga no responde: el CRM no recibe recomendaciones"
+
+      - alert: LatenciaAlta
+        expr: histogram_quantile(0.95, sum by (le) (rate(fuga_latencia_segundos_bucket[1m]))) > 0.2
+        for: 1m
+        labels: {severidad: advertencia}
+        annotations:
+          resumen: "El 5% mas lento de las consultas tarda mas de 200 ms"
+
+      - alert: ErroresAltos
+        expr: >
+          100 * (sum(rate(fuga_consultas_total{codigo!~"2.."}[1m])) or vector(0))
+          / clamp_min(sum(rate(fuga_consultas_total[1m])), 0.001) > 5
+        for: 1m
+        labels: {severidad: critica}
+        annotations:
+          resumen: "Mas del 5% de las consultas termina con error"
+
+      - alert: OfertasFueraDeRango
+        # En la promocion del campeon, cerca del 27% de los clientes recibia oferta
+        expr: >
+          (100 * sum by (escenario) (rate(fuga_ofertas_total[2m]))
+          / sum by (escenario) (rate(fuga_predicciones_total[2m]))) < 15
+          or
+          (100 * sum by (escenario) (rate(fuga_ofertas_total[2m]))
+          / sum by (escenario) (rate(fuga_predicciones_total[2m]))) > 40
+        for: 1m
+        labels: {severidad: advertencia}
+        annotations:
+          resumen: "El porcentaje de clientes con oferta salio del rango 15-40%: revisar datos y deriva"

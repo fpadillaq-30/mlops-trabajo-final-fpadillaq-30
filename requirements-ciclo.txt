@@ -1,0 +1,22 @@
+# Entorno .venv-ciclo (partes 2 a 4): experimentos, pipeline, servicio y monitoreo
+# Feast queda en un entorno aparte porque sus dependencias chocan con prometheus-client
+pandas==2.3.3
+mlflow==3.18.0
+optuna==5.1.0
+optuna-integration==5.1.0
+scikit-learn==1.9.1
+apache-airflow==3.4.0
+jupyterhub==6.2.0
+jupyterlab==4.6.6
+ipykernel==7.4.0
+nodejs-wheel==24.19.0
+pytest==9.2.0
+httpx2==2.16.2
+requests==2.34.2
+fastapi==0.165.0
+uvicorn==0.54.0
+pydantic==2.14.4
+mlflow-skinny==3.18.0
+skops==0.16.0
+evidently==0.7.23
+prometheus-client==0.26.0

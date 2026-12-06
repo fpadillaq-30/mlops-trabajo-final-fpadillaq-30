@@ -1,0 +1,13 @@
+# Prometheus lee las metricas de la API cada 5 segundos.
+global:
+  scrape_interval: 5s
+  evaluation_interval: 5s
+
+rule_files:
+  - alertas.yml
+
+scrape_configs:
+  - job_name: api_fuga
+    metrics_path: /metrics
+    static_configs:
+      - targets: ["localhost:8000"]

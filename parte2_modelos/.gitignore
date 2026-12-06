@@ -1,0 +1,6 @@
+.venv/
+entorno/estado/
+entorno/node_modules/
+entorno/package-lock.json
+__pycache__/
+.ipynb_checkpoints/

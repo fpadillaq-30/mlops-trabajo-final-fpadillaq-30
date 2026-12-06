@@ -1,0 +1,3 @@
+* text=auto eol=lf
+datos/*.csv -text
+pruebas/modelo_referencia/* -text

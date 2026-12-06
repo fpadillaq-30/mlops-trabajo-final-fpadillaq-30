@@ -1,0 +1,9 @@
+.venv/
+entorno/
+pruebas/
+canary/
+datos/
+docente/
+.git/
+.github/
+__pycache__/

@@ -1,0 +1,4 @@
+# Saltos de linea de Linux en scripts y codigo, aunque se suba desde Windows
+* text=auto eol=lf
+# Los datos no se modifican: su huella md5 identifica la version aprobada
+datos/*.csv -text

@@ -1,0 +1,4 @@
+.venv/
+entorno/estado/
+__pycache__/
+.pytest_cache/

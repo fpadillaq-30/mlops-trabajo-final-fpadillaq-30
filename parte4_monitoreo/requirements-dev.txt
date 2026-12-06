@@ -1,0 +1,6 @@
+# Entorno completo de la sesion 5: la API, MLflow, Airflow y Evidently
+-r requirements.txt
+mlflow==3.18.0
+evidently==0.7.23
+requests==2.34.2
+apache-airflow==3.4.0

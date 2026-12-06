@@ -1,0 +1,6 @@
+.venv/
+entorno/estado/
+__pycache__/
+.pytest_cache/
+reportes/*.html
+reportes/ficha_modelo_fuga.md

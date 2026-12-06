@@ -1,0 +1,28 @@
+{
+  "name": "MLOps · Trabajo final · Sesiones 2 a 5",
+  "image": "mcr.microsoft.com/devcontainers/python:3.12-bookworm",
+  "hostRequirements": { "cpus": 4, "memory": "16gb" },
+
+  // Docker dentro del codespace: imagen de la API (parte 3), Prometheus y Grafana (parte 4)
+  "features": {
+    "ghcr.io/devcontainers/features/docker-in-docker:2": {}
+  },
+
+  "forwardPorts": [8000, 5000, 8080, 9090, 3000, 8090],
+  "portsAttributes": {
+    "8000": { "label": "JupyterHub (parte 2) o API de fuga (partes 3 y 4)", "onAutoForward": "silent" },
+    "5000": { "label": "MLflow", "onAutoForward": "silent" },
+    "8080": { "label": "Airflow", "onAutoForward": "silent" },
+    "9090": { "label": "Prometheus", "onAutoForward": "silent" },
+    "3000": { "label": "Grafana", "onAutoForward": "silent" },
+    "8090": { "label": "Reportes de Evidently", "onAutoForward": "silent" }
+  },
+
+  // La primera vez instala todas las herramientas (10 a 15 minutos)
+  "postCreateCommand": "bash instalar.sh",
+
+  "customizations": {
+    "codespaces": { "openFiles": ["README.md"] },
+    "vscode": { "extensions": ["ms-python.python"] }
+  }
+}

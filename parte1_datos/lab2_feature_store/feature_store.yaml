@@ -1,0 +1,7 @@
+project: fuga_clientes
+registry: datos/registry.db
+provider: local
+online_store:
+  type: sqlite
+  path: datos/online_store.db
+entity_key_serialization_version: 3

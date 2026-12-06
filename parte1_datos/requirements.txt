@@ -1,0 +1,4 @@
+pandas==2.3.3
+dvc==3.67.1
+feast==0.68.0
+jupytext==1.19.6

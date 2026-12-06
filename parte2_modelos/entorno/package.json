@@ -1,0 +1,7 @@
+{
+  "private": true,
+  "description": "Proxy de JupyterHub para la sesion 3",
+  "dependencies": {
+    "configurable-http-proxy": "5.4.0"
+  }
+}
