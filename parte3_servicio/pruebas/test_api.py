@@ -66,3 +66,11 @@ def test_latencia_de_100_consultas(api):
         tiempos.append((time.perf_counter() - inicio) * 1000)
     p95 = sorted(tiempos)[94]
     assert p95 < 200, f"el 95% de las consultas tarda hasta {p95:.0f} ms (objetivo: 200 ms)"
+
+
+def test_info_contiene_version_campeon(api):
+    respuesta = api.get("/info")
+    assert respuesta.status_code == 200
+    datos = respuesta.json()
+    assert "version_campeon" in datos
+    assert datos["version_campeon"] is not None
